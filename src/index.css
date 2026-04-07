@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 30% 7%;
+    --foreground: 39 47% 90%;
+    --card: 30 40% 6%;
+    --card-foreground: 39 47% 90%;
+    --popover: 30 40% 6%;
+    --popover-foreground: 39 47% 90%;
+    --primary: 22 82% 50%;
+    --primary-foreground: 30 30% 7%;
+    --secondary: 28 35% 12%;
+    --secondary-foreground: 39 47% 90%;
+    --muted: 28 35% 12%;
+    --muted-foreground: 39 20% 55%;
+    --accent: 22 82% 50%;
+    --accent-foreground: 30 30% 7%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 28 20% 18%;
+    --input: 28 20% 18%;
+    --ring: 22 82% 50%;
+    --radius: 0px;
+
+    --ink: 30 30% 7%;
+    --ivory: 39 47% 90%;
+    --ember: 22 82% 50%;
+    --sand: 25 40% 10%;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Cormorant Garamond", serif;
+  }
+  .font-body {
+    font-family: "DM Mono", monospace;
+  }
+  .text-ivory {
+    color: hsl(var(--ivory));
+  }
+  .text-ember {
+    color: hsl(var(--ember));
+  }
+  .text-ink {
+    color: hsl(var(--ink));
+  }
+  .bg-ink {
+    background-color: hsl(var(--ink));
+  }
+  .bg-sand {
+    background-color: hsl(var(--sand));
+  }
+  .bg-ember {
+    background-color: hsl(var(--ember));
+  }
+  .bg-ivory {
+    background-color: hsl(var(--ivory));
+  }
+
+  .label-mono {
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .body-mono {
+    font-family: "DM Mono", monospace;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+  }
+
+  .photo-treatment {
+    position: relative;
+  }
+  .photo-treatment > img {
+    filter: saturate(0.85) contrast(1.1);
+  }
+  .photo-treatment::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .marquee {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .flame-pulse {
+    animation: flame 2.5s ease-in-out infinite;
+  }
+  @keyframes flame {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  .cart-pulse {
+    animation: cartPulse 2s ease-in-out infinite;
+  }
+  @keyframes cartPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  input[type="date"],
+  input[type="time"] {
+    color: hsl(var(--ivory));
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(100%);
+  }
+
+  select.reservation-select option {
+    color: #000;
+    background-color: hsl(var(--ivory));
+  }
+}
+
+* {
+  cursor: none;
+}
+
+body {
+  font-family: "DM Mono", monospace;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Cormorant Garamond", serif;
+}
